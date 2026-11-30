@@ -97,7 +97,7 @@ Then clear every cache between your server and the visitor: your caching plugin 
 
 ## How conversion works
 
-- Conversion runs inside the upload request. A failed conversion does not make the upload fail: the image stays as it was. A server that runs out of time or memory in the middle of a conversion can still end the request; the image is then shown as interrupted and can be tried again.
+- Conversion runs inside the upload request. A failed conversion does not make the upload fail: the image stays as it was. A server that runs out of time or memory in the middle of a conversion can still end the request. If that happens during an upload while the new files are being written, the image stays a JPEG or PNG and shows *Not converted yet*, without a warning, even though the uploader may then report success. *Convert images* picks it up. The new files written before the request ended stay unused in the uploads folder, so the later conversion adds a number to some names (`photo-1.webp`). An image interrupted during *Convert existing images* is [shown as interrupted](#convert-existing-images) instead.
 - An image is skipped, and left untouched, when:
   - the converted file is not smaller than the original;
   - it is larger than 25 megapixels (WebP) or 8 megapixels (AVIF);
